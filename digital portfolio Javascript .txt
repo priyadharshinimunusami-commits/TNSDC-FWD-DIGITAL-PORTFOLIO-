@@ -1,0 +1,59 @@
+// Smooth scrolling for navigation links
+document.querySelectorAll('.navbar a').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+            behavior: 'smooth'
+        });
+    });
+});
+
+// Scroll animations for project cards
+const projectCards = document.querySelectorAll('.card');
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+        }
+    });
+}, { threshold: 0.5 });
+
+projectCards.forEach(card => {
+    observer.observe(card);
+});
+
+// Contact form submission
+document.getElementById('contactForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const message = document.getElementById('message').value;
+
+    if (name && email && message) {
+        alert('Message sent successfully!');
+        // You can add an actual form submission logic here
+        // For example, use a service like Formspree or your own backend
+        this.reset(); // Reset the form after submission
+    } else {
+        alert('Please fill out all fields!');
+    }
+});
+
+// Style for visibility on scroll
+const style = document.createElement('style');
+style.innerHTML = `
+    .card.visible {
+        opacity: 1;
+        transform: translateY(0);
+        transition: opacity 1s ease, transform 1s ease;
+    }
+
+    .card {
+        opacity: 0;
+        transform: translateY(50px);
+        transition: opacity 1s ease, transform 1s ease;
+    }
+`;
+document.head.appendChild(style);
